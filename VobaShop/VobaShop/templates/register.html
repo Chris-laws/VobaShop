@@ -1,0 +1,83 @@
+﻿{% extends "base.html" %}
+{% block title %}Registrierung - VobaShop{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Neues Konto anlegen</h2>
+                <form method="post" novalidate>
+                    {{ form.hidden_tag() if form is defined else '' }}
+                    {% if form.errors %}
+                        <div class="alert alert-danger">Bitte Eingaben pruefen.</div>
+                    {% endif %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="username">Benutzername*</label>
+                            <input class="form-control" type="text" name="username" id="username" value="{{ form.username.data if form is defined else '' }}" required>
+                            {% if form.username.errors %}
+                                <div class="text-danger small">{{ form.username.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="email">E-Mail*</label>
+                            <input class="form-control" type="email" name="email" id="email" value="{{ form.email.data if form is defined else '' }}" required>
+                            {% if form.email.errors %}
+                                <div class="text-danger small">{{ form.email.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="full_name">Name*</label>
+                            <input class="form-control" type="text" name="full_name" id="full_name" value="{{ form.full_name.data if form is defined else '' }}" required>
+                            {% if form.full_name.errors %}
+                                <div class="text-danger small">{{ form.full_name.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="phone_number">Telefon</label>
+                            <input class="form-control" type="text" name="phone_number" id="phone_number" placeholder="+49 ..." value="{{ form.phone_number.data if form is defined else '' }}">
+                            {% if form.phone_number.errors %}
+                                <div class="text-danger small">{{ form.phone_number.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="password">Passwort*</label>
+                            <input class="form-control" type="password" name="password" id="password" required>
+                            <div class="form-text">Mindestens 6 Zeichen inkl. Grossbuchstaben, Zahl & Sonderzeichen.</div>
+                            {% if form.password.errors %}
+                                <div class="text-danger small">{{ form.password.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="confirm_password">Passwort wiederholen*</label>
+                            <input class="form-control" type="password" name="confirm_password" id="confirm_password" required>
+                            {% if form.confirm_password.errors %}
+                                <div class="text-danger small">{{ form.confirm_password.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="verification_code">Verifizierungscode*</label>
+                            <input class="form-control" type="text" name="verification_code" id="verification_code" value="{{ form.verification_code.data if form is defined else '' }}" autocomplete="off" required>
+                            <div class="form-text">
+                                {% if verification_hint %}
+                                    Platzhalter-Code fuer Tests: <code>{{ verification_hint }}</code>
+                                {% else %}
+                                    Bitte internen Code eingeben (Platzhalter fuer spaetere E-Mail-Verifizierung).
+                                {% endif %}
+                            </div>
+                            {% if form.verification_code.errors %}
+                                <div class="text-danger small">{{ form.verification_code.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <p class="text-muted mt-3">* Pflichtfelder</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <button class="btn btn-primary" type="submit">Registrieren</button>
+                        <a href="{{ url_for('login') }}">Bereits registriert?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% set form_obj = form if form is defined else None %}
+{% block title %}{% if listing %}Inserat bearbeiten{% else %}Inserat erstellen{% endif %} - VobaShop{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h4 mb-3">{% if listing %}Inserat bearbeiten{% else %}Inserat erstellen{% endif %}</h2>
+                <form method="post" enctype="multipart/form-data" id="listing-form" novalidate>
+                    {{ form_obj.hidden_tag() if form_obj else '' }}
+                    <div class="mb-3">
+                        <label class="form-label" for="title">Titel</label>
+                        <input class="form-control" type="text" id="title" name="title" value="{{ form_obj.title.data if form_obj else '' }}">
+                        {% if form_obj and form_obj.title.errors %}
+                            <div class="text-danger small">{{ form_obj.title.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Beschreibung</label>
+                        <textarea class="form-control" id="description" name="description" rows="5">{{ form_obj.description.data if form_obj else '' }}</textarea>
+                        {% if form_obj and form_obj.description.errors %}
+                            <div class="text-danger small">{{ form_obj.description.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="category">Kategorie</label>
+                            {% set choice_list = form_obj.category.choices if form_obj and form_obj.category else [] %}
+                            {% set select_size = (choice_list|length if choice_list else categories|length) %}
+                            {% if select_size > 10 %}
+                                {% set select_size = 10 %}
+                            {% endif %}
+                            <select class="form-select" id="category" name="category" size="{{ select_size }}" style="overflow-y:auto;">
+                                <option value="">Bitte waehlen</option>
+                                {% if choice_list %}
+                                    {% for value, label in choice_list %}
+                                        <option value="{{ value }}" {% if form_obj and form_obj.category.data == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                {% else %}
+                                    {% for category in categories %}
+                                        <option value="{{ category }}" {% if form_obj and form_obj.category.data == category %}selected{% endif %}>{{ category }}</option>
+                                    {% endfor %}
+                                {% endif %}
+                            </select>
+                            {% if form_obj and form_obj.category.errors %}
+                                <div class="text-danger small">{{ form_obj.category.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="price">Preis (EUR)</label>
+                            {% set price_value = "{:.2f}".format(form_obj.price.data) if form_obj and form_obj.price.data is not none else "" %}
+                            <input class="form-control" type="number" id="price" name="price" step="0.01" min="0" value="{{ price_value }}">
+                            <div class="form-text">Hinweis: Preis kann bei Bedarf 0 gesetzt werden.</div>
+                            {% if form_obj and form_obj.price.errors %}
+                                <div class="text-danger small">{{ form_obj.price.errors[0] }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="row g-3 mt-0 mt-md-1">
+                        <div class="col-md-6">
+                            <label class="form-label" for="wero_payment_reference">Wero Referenz (optional)</label>
+                            <input class="form-control" type="text" id="wero_payment_reference" name="wero_payment_reference" value="{{ form_obj.wero_payment_reference.data if form_obj else '' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="status">Status</label>
+                            <select class="form-select" id="status" name="status">
+                                {% for status in listing_statuses %}
+                                    <option value="{{ status }}" {% if form_obj and form_obj.status.data == status %}selected{% endif %}>{{ status }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3 mt-0 mt-md-1">
+                        <label class="form-label" for="image">Artikelbild</label>
+                        <input class="form-control" type="file" id="image" name="image" accept="image/*">
+                        <div class="form-text">Erlaubte Formate: JPG, PNG, GIF, WEBP (max. 4 MB).</div>
+                        {% if listing and listing.image_filename %}
+                            <div class="mt-2">
+                                <img src="{{ listing_image_url(listing) }}" alt="Aktuelles Bild" class="img-fluid rounded border">
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a class="btn btn-link" href="{{ url_for('index') }}">Zurueck</a>
+                        <button class="btn btn-primary" type="submit">{% if listing %}Speichern{% else %}Erstellen{% endif %}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

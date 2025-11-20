@@ -1,0 +1,19 @@
+﻿{% extends "base.html" %}
+{% block title %}E-Mail bestätigen · VobaShop{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Verifizierung erforderlich</h2>
+                <p>Wir haben einen Bestätigungslink an <strong>{{ current_user.email }}</strong> geschickt.</p>
+                <p class="text-muted">Ohne bestätigte E-Mail ist das Einstellen und Kaufen von Artikeln nicht möglich.</p>
+                <form method="post" action="{{ url_for('resend_verification') }}">
+                    {{ form.hidden_tag() if form is defined else '' }}
+                    <button class="btn btn-primary" type="submit">Link erneut senden</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
